@@ -1,164 +1,62 @@
-# 🎨 Flav Studios Landing Page
+# flavstudios.dev
 
-A sleek, responsive portfolio landing page built with Next.js, Tailwind CSS, and deployed on DigitalOcean. Showcases featured projects, tech stack, stats, and a contact form — complete with dark mode and PM2-managed production.
+Portfolio site for **Flavius Porumbiel**, IT Coordinator (Cambridge, ON).
+Plain HTML, CSS and a little JavaScript: no framework, no build step.
 
----
+Live at **https://flavstudios.dev**
 
-## 🚀 Table of Contents
-1. [Demo & Screenshots](#demo--screenshots)  
-2. [Features](#features)  
-3. [Tech Stack](#tech-stack)  
-4. [Project Structure](#project-structure)  
-5. [Getting Started](#getting-started)  
-   - [Prerequisites](#prerequisites)  
-   - [Local Development](#local-development)  
-6. [Deployment](#deployment)  
-   - [PM2 & Nginx](#pm2--nginx)  
-   - [SSL with Certbot](#ssl-with-certbot)  
-7. [Customizations](#customizations)  
-8. [Contact & Links](#contact--links)  
+## Files
 
----
+| File | What it is |
+| --- | --- |
+| `index.html` | The whole page: hero, skills, experience, projects, credentials, contact |
+| `styles.css` | All styling, light and dark themes |
+| `main.js` | Role links, theme toggle, scroll effects (the page works without it) |
+| `resume/Flavius_Porumbiel_Resume.pdf` | The résumé the buttons open |
+| `404.html` | "Page not found" page |
+| `favicon.svg`, `robots.txt`, `sitemap.xml` | Icon and search engine files |
+| `CNAME` | Tells GitHub Pages to serve this repo at flavstudios.dev |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
-## Demo & Screenshots
+## Role links
 
-> _Click any image to enlarge._
+Add `?role=` to the link you put in an application. The headline changes and the
+skill cards reorder to match the job, the same way the tailored résumés do.
 
-### Homepage – Hero & Featured Projects  
-![Hero section](./screenshots/hero.png)
+| Link | Best for |
+| --- | --- |
+| `https://flavstudios.dev` | General (default) |
+| `https://flavstudios.dev/?role=sysadmin` | Systems administrator, infrastructure |
+| `https://flavstudios.dev/?role=m365` | Microsoft 365 / Intune administrator |
+| `https://flavstudios.dev/?role=itops` | IT operations, service desk, incident management |
+| `https://flavstudios.dev/?role=desktop` | Desktop support, Tier 1/2, endpoint/client support |
+| `https://flavstudios.dev/?role=identity` | Identity & access management, IT + dev hybrid roles |
+| `https://flavstudios.dev/?role=security` | Junior security / endpoint security roles |
 
-### Tech Stack & Stats Counters  
-![Tech stack](./screenshots/tech-stack.png)  
-![Stats section](./screenshots/stats.png)
+The wording for each lives at the top of `main.js`.
 
-### Contact Form (Light / Dark Mode)  
-![Contact form](./screenshots/contact-form.png)
+## Editing
 
----
+- **Update your résumé:** replace `resume/Flavius_Porumbiel_Resume.pdf` (keep the same file name).
+- **New job or bullet:** edit the Experience section in `index.html`.
+- **Add a project:** copy one `<article class="card project">` block in `index.html`.
+- **Colours and fonts:** the variables at the top of `styles.css`.
 
-## Features
-- **Responsive Layout**: Mobile-first with Tailwind breakpoints.  
-- **Dark Mode Toggle**: Automatically syncs with OS or manual switch.  
-- **Featured Projects**: Cards with title, description, tech badges, GitHub link, “View Demo.”  
-- **Tech Stack Section**: Lists Frontend, Backend, DevOps, Tools.  
-- **Animated Counters**: Show “10+ Projects Completed,” “2 Years Experience,” etc.  
-- **Contact Form**: Tailwind-styled with validation (UI only; integrate backend as needed).  
-- **Resume Button**: Downloadable PDF link.  
-- **SEO Optimized**: Proper meta tags, Open Graph, favicons.  
-- **PM2-Managed Production**: Automatic restarts, log management.  
-- **Nginx Reverse Proxy**: Hosts on `flavstudios.dev`; subdomains for apps.
+Preview locally from this folder:
 
----
-
-## Tech Stack
-
-| Layer      | Technologies                             |
-|:-----------|:-----------------------------------------|
-| Frontend   | Next.js (App Router), React              |
-| Styling    | Tailwind CSS                             |
-| Deployment | DigitalOcean VPS, Nginx, PM2             |
-| CI/CD      | GitHub Actions (optional)                |
-| Versioning | GitHub (branches: `dev`, `master`)       |
-
----
-
-## Project Structure
-```bash
-flav-landing/
-├── components/            # Reusable React + Tailwind UI components
-│   ├── project-card.tsx
-│   ├── tech-stack.tsx
-│   └── contact-form.tsx
-├── pages/                 # Next.js App Router pages
-│   └── page.tsx
-├── public/
-│   └── images/            # Static assets
-├── styles/                # Tailwind config & globals
-├── package.json
-├── tailwind.config.js
-└── README.md
+```
+python -m http.server 8000
 ```
 
----
+then open http://localhost:8000.
 
-## Getting Started
+## Hosting (GitHub Pages)
 
-### Prerequisites
-- **Node.js** ≥ 18  
-- **npm** or **yarn**  
-- **Git**
+1. Repo **Settings → Pages → Build and deployment**: Source **Deploy from a branch**, branch **master**, folder **/ (root)**.
+2. **Custom domain:** `flavstudios.dev`, then tick **Enforce HTTPS** once the certificate is issued.
+3. **DNS** at the domain registrar:
+   - `A` records for `flavstudios.dev`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` for `www`: `itsflaviiftw.github.io`
+   - Leave records for other subdomains as they are.
 
-### Local Development
-1. **Clone & install**  
-   
-    ```bash
-    git clone git@github.com:youruser/flav-landing.git
-    cd flav-landing
-    npm install
-    ```
-
-2. **Run dev server**  
-   
-    ```bash
-    npm run dev
-    ```
-
-3. Open <http://localhost:3000> in your browser.
-
----
-
-## Deployment
-
-### PM2 & Nginx
-1. **Build production assets**  
-   
-    ```bash
-    npm run build
-    ```
-
-2. **Start with PM2**  
-   
-    ```bash
-    pm2 start npm --name flav-landing -- start
-    pm2 save
-    pm2 startup
-    ```
-
-3. **Create Nginx vhost** – `/etc/nginx/sites-available/flav-landing`  
-   
-    ```nginx
-    server {
-      listen 80;
-      server_name flavstudios.dev www.flavstudios.dev;
-
-      location / {
-        proxy_pass http://127.0.0.1:3000;
-        include /etc/nginx/proxy_params;
-      }
-    }
-    ```
-
-4. **Enable & reload**  
-   
-    ```bash
-    ln -s /etc/nginx/sites-available/flav-landing /etc/nginx/sites-enabled/
-    nginx -t && systemctl reload nginx
-    ```
-
-### SSL with Certbot  
-    ```bash
-    certbot --nginx -d flavstudios.dev -d www.flavstudios.dev
-    ```
-
-
-## Customizations
-- **Add / edit projects** – update `components/project-card.tsx` and data in `pages/page.tsx`.
-- **Change color palette** – tweak `tailwind.config.js`.
-- **Hook up contact form** – use Netlify Functions, Formspree, or your own API route.
-
----
-
-## Contact & Links
-- **GitHub:** <https://github.com/youruser/flav-landing>
-- **Live Site:** <https://flavstudios.dev>
-- **Author:** Flavius Porumbiel — [@ITsFlaviiFTW](https://github.com/ITsFlaviiFTW)
+The previous Next.js version of this site is still on the `dev` branch and in the commit history.
